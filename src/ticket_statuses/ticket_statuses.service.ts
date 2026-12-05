@@ -22,7 +22,23 @@ export class TicketStatusesService {
         };
     }
 
-    async findTicketStatusTypes
+    async findTicketStatusTypes(id:string){
+
+        const ticketStatus = await this.prisma.ticket_statuses.findUnique({
+            where:{
+                id:BigInt(id)
+            }
+        });
+        
+        if (!ticketStatus) {
+            throw new NotFoundException('Ticket status not found');
+        }
+
+        return {
+            ...ticketStatus,
+            id: ticketStatus.id?.toString()
+        };
+    }
 
 
 
